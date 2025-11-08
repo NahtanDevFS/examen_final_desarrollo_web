@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>1190-22-515</title>
+  </head>
+  <body>
+    <script>
+      class Inventario {
+        productos = [];
+        proximoId = 1;
+
+        constructor() {
+          console.log("Ejecución correcta");
+        }
+
+        agregarProducto(nuevo) {
+          const productoConId = { id: this.proximoId, ...nuevo };
+          this.productos.push(productoConId);
+          this.proximoId++;
+
+          console.log(
+            `Producto agregado: ${productoConId.nombre} (ID: ${productoConId.id})`
+          );
+          this.mostrarInventario();
+          return productoConId;
+        }
+
+        eliminarProducto(id) {
+          const index = this.productos.findIndex((p) => p.id === id);
+          if (index !== -1) {
+            const [eliminado] = this.productos.splice(index, 1);
+            console.log(
+              `Producto eliminado: ${eliminado.nombre} (ID: ${eliminado.id})`
+            );
+            this.mostrarInventario();
+            return true;
+          }
+          console.warn(`No se encontró producto con ID: ${id} para eliminar.`);
+          return false;
+        }
+
+        actualizarCantidad(id, nuevaCantidad) {
+          const producto = this.productos.find((p) => p.id === id);
+          if (producto) {
+            producto.cantidad = nuevaCantidad;
+            console.log(
+              `Cantidad actualizada: ${producto.nombre} (ID: ${id}) - Nueva cantidad: ${nuevaCantidad}`
+            );
+            this.mostrarInventario();
+            return true;
+          }
+          console.warn(
+            `No se encontró producto con ID: ${id} para actualizar.`
+          );
+          return false;
+        }
+
+        mostrarInventario() {
+          console.log("Inventario Actual");
+          if (this.productos.length === 0) {
+            console.log("El inventario está vacío.");
+            return;
+          }
+          console.table(this.productos);
+        }
+      }
+
+      const inventory = new Inventario();
+
+      window.inventario = inventory;
+      console.log("Inventario de Jonathan Franco");
+      console.log("el objeto 'inventario' para maneja las operaciones");
+    </script>
+  </body>
+</html>
